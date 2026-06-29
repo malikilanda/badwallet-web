@@ -1,0 +1,71 @@
+.bills-container {
+  max-width: 900px;
+  margin: 32px auto;
+  padding: 0 24px;
+
+  .card {
+    h2 {
+      font-size: 1.5rem;
+      color: #0f3460;
+      margin-bottom: 8px;
+    }
+
+    .balance-info {
+      color: #888;
+      margin-bottom: 24px;
+      strong { color: #0f3460; }
+    }
+
+    .filters {
+      margin-bottom: 20px;
+      select {
+        padding: 10px 14px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 1rem;
+        cursor: pointer;
+        &:focus { outline: none; border-color: #0f3460; }
+      }
+    }
+
+    .loading {
+      text-align: center;
+      color: #888;
+      padding: 40px;
+    }
+
+    .empty {
+      text-align: center;
+      color: #2d6a4f;
+      padding: 40px;
+      font-size: 1.1rem;
+    }
+
+    table {
+      margin-bottom: 16px;
+
+      tr.selected { background: #f0f7ff; }
+
+      .badge {
+        background: #0f3460;
+        color: white;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+      }
+    }
+
+    .payment-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px;
+      background: #f8f9fa;
+      border-radius: 8px;
+      margin-top: 16px;
+
+      span { color: #333; }
+      strong { color: #0f3460; }
+    }
+  }
+}

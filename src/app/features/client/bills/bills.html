@@ -1,1 +1,59 @@
-<p>bills works!</p>
+<app-navbar />
+
+<div class="bills-container">
+  <div class="card">
+    <h2>🧾 Factures impayées</h2>
+    <p class="balance-info">Solde : <strong>{{ balanceStore.balance() | xof }}</strong></p>
+
+    <div class="alert-success" *ngIf="success">{{ success }}</div>
+    <div class="alert-error" *ngIf="error">{{ error }}</div>
+
+    <div class="filters">
+      <select [(ngModel)]="filtreService" (change)="loadFactures()">
+        <option value="">Tous les services</option>
+        <option value="ISM">ISM</option>
+        <option value="WOYAFAL">WOYAFAL</option>
+      </select>
+    </div>
+
+    <div class="loading" *ngIf="loading">Chargement...</div>
+
+    <div *ngIf="!loading">
+      <div class="empty" *ngIf="factures.length === 0">
+        ✅ Aucune facture impayée
+      </div>
+
+      <table *ngIf="factures.length > 0">
+        <thead>
+          <tr>
+            <th>Sélection</th>
+            <th>Référence</th>
+            <th>Service</th>
+            <th>Montant</th>
+            <th>Mois</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let f of factures" [class.selected]="isSelected(f.reference)">
+            <td>
+              <input type="checkbox"
+                [checked]="isSelected(f.reference)"
+                (change)="toggleSelection(f.reference)" />
+            </td>
+            <td>{{ f.reference }}</td>
+            <td><span class="badge">{{ f.serviceName }}</span></td>
+            <td>{{ f.amount | xof }}</td>
+            <td>{{ f.mois }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="payment-footer" *ngIf="selectedRefs.length > 0">
+        <span>{{ selectedRefs.length }} facture(s) sélectionnée(s) — Total : <strong>{{ totalSelected() | xof }}</strong></span>
+        <button class="btn-success" (click)="payerSelection()" [disabled]="loading">
+          Payer la sélection
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
