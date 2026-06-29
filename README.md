@@ -1,59 +1,36 @@
-# BadwalletWeb
+# Rapport Technique — BadWallet Web Dashboard
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.0.
+## Architecture Choisie
 
-## Development server
+Application Angular 21 en **Standalone Components** organisée en trois couches :
 
-To start a local development server, run:
+- **Core** : Services centralisés (`WalletApiService`, `BillingApiService`, `BalanceStore`), Guards (`roleGuard`) et Interceptors (`errorInterceptor`)
+- **Features** : Composants métier isolés par fonctionnalité (`agent/`, `client/`, `login/`)
+- **Shared** : Composants réutilisables (`Navbar`) et Pipes personnalisés (`XofPipe`)
 
-```bash
-ng serve
-```
+## Choix Techniques
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+| Technologie | Justification |
+|-------------|--------------|
+| Angular 21 Standalone | Pas de NgModule, plus léger et modulaire |
+| Signals | Mise à jour du solde en temps réel sans rechargement |
+| Reactive Forms | Validation complexe (format téléphone, montant minimum) |
+| HttpClient + Interceptor | Gestion globale des erreurs HTTP |
+| RoleGuard | Protection des routes par rôle (client/agent) |
+| XofPipe | Formatage devise XOF adapté au marché sénégalais |
 
-## Code scaffolding
+## State Management
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Le solde est géré via un `Signal` dans `BalanceStore`. Après chaque opération (transfert, paiement), `balanceStore.refresh()` est appelé pour mettre à jour automatiquement le solde dans la navbar sans rechargement de page.
 
-```bash
-ng generate component component-name
-```
+## Difficultés Rencontrées
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+- **Zone.js** : Angular 21 est en mode zoneless par défaut, nécessitant un import manuel de `zone.js`
+- **CORS** : Configuration nécessaire côté Spring Boot pour autoriser les requêtes depuis `localhost:4200`
+- **Nommage Angular 21** : Les classes de composants ne portent plus le suffixe `Component`, nécessitant une adaptation du routing
 
-```bash
-ng generate --help
-```
+## Fonctionnalités Implémentées
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+✅ Espace Agent : listing paginé, création, recherche, dépôt/retrait  
+✅ Espace Client : dashboard temps réel, transfert, factures, historique  
+✅ Pipe XOF, Guards, Interceptors, Reactive Forms avec validation
