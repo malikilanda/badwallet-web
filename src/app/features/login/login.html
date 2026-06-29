@@ -1,0 +1,24 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="logo">
+      <h1>💳 BadWallet</h1>
+      <p>Gestion de portefeuilles électroniques</p>
+    </div>
+
+    <h2>Choisissez votre espace</h2>
+
+    <div class="role-buttons">
+      <button class="btn-client" (click)="loginAsClient()">
+        <span class="icon">👤</span>
+        <span class="label">Espace Client</span>
+        <span class="desc">Gérer mon portefeuille</span>
+      </button>
+
+      <button class="btn-agent" (click)="loginAsAgent()">
+        <span class="icon">🏦</span>
+        <span class="label">Espace Agent</span>
+        <span class="desc">Gestion des portefeuilles</span>
+      </button>
+    </div>
+  </div>
+</div>

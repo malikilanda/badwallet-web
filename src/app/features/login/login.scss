@@ -1,0 +1,70 @@
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+
+  .login-card {
+    background: white;
+    border-radius: 20px;
+    padding: 48px;
+    width: 100%;
+    max-width: 480px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+
+    .logo h1 {
+      font-size: 2rem;
+      color: #0f3460;
+      margin-bottom: 8px;
+    }
+
+    .logo p {
+      color: #888;
+      margin-bottom: 32px;
+    }
+
+    h2 {
+      color: #333;
+      margin-bottom: 32px;
+      font-size: 1.2rem;
+    }
+
+    .role-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+
+      button {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 20px 24px;
+        border: 2px solid transparent;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-align: left;
+
+        .icon { font-size: 2rem; }
+        .label { font-size: 1.1rem; font-weight: 700; display: block; }
+        .desc { font-size: 0.85rem; color: #888; display: block; }
+      }
+
+      .btn-client {
+        background: #f0f7ff;
+        border-color: #0f3460;
+        color: #0f3460;
+        &:hover { background: #0f3460; color: white; .desc { color: #ccc; } }
+      }
+
+      .btn-agent {
+        background: #f0fff4;
+        border-color: #2d6a4f;
+        color: #2d6a4f;
+        &:hover { background: #2d6a4f; color: white; .desc { color: #ccc; } }
+      }
+    }
+  }
+}
