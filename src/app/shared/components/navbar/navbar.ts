@@ -16,9 +16,9 @@ export class Navbar {
   role = localStorage.getItem('role');
 
   constructor(private router: Router) {}
-
-  logout() {
-    localStorage.removeItem('role');
-    this.router.navigate(['/login']);
-  }
+logout() {
+  localStorage.removeItem('role');
+  localStorage.removeItem('phone');
+  this.router.navigate(['/login']);
+}
 }
