@@ -1,1 +1,74 @@
-<p>dashboard works!</p>
+<app-navbar />
+
+<div class="dashboard-container">
+  <div class="card phone-form" *ngIf="!wallet">
+    <h2>🔍 Accéder à mon portefeuille</h2>
+    <div class="form-group">
+      <label>Numéro de téléphone</label>
+      <input type="text" [(ngModel)]="phone" placeholder="+221770000001" />
+    </div>
+    <div class="alert-error" *ngIf="error">{{ error }}</div>
+    <button class="btn-primary" (click)="loadWallet()" [disabled]="loading">
+      {{ loading ? 'Chargement...' : 'Accéder' }}
+    </button>
+  </div>
+
+  <div *ngIf="wallet">
+    <div class="welcome-banner">
+      <h1>Bonjour 👋</h1>
+      <p>{{ wallet.phoneNumber }}</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card balance">
+        <div class="stat-icon">💰</div>
+        <div class="stat-info">
+          <span class="stat-label">Solde actuel</span>
+          <span class="stat-value">{{ balanceStore.balance() | xof }}</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">📱</div>
+        <div class="stat-info">
+          <span class="stat-label">Téléphone</span>
+          <span class="stat-value">{{ wallet.phoneNumber }}</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">🏷️</div>
+        <div class="stat-info">
+          <span class="stat-label">Code wallet</span>
+          <span class="stat-value">{{ wallet.code }}</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">💱</div>
+        <div class="stat-info">
+          <span class="stat-label">Devise</span>
+          <span class="stat-value">{{ wallet.currency }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="quick-actions">
+      <h3>Actions rapides</h3>
+      <div class="actions-grid">
+        <a routerLink="/transfer" class="action-card">
+          <span>↗️</span>
+          <span>Transfert</span>
+        </a>
+        <a routerLink="/bills" class="action-card">
+          <span>🧾</span>
+          <span>Factures</span>
+        </a>
+        <a routerLink="/transactions" class="action-card">
+          <span>📋</span>
+          <span>Historique</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

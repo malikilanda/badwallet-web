@@ -1,1 +1,26 @@
-<p>navbar works!</p>
+<nav class="navbar">
+  <div class="navbar-brand">
+    <span> BadWallet</span>
+  </div>
+
+  <div class="navbar-links" *ngIf="role === 'client'">
+    <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+    <a routerLink="/transfer" routerLinkActive="active">Transfert</a>
+    <a routerLink="/bills" routerLinkActive="active">Factures</a>
+    <a routerLink="/transactions" routerLinkActive="active">Historique</a>
+  </div>
+
+  <div class="navbar-links" *ngIf="role === 'agent'">
+    <a routerLink="/admin/wallets" routerLinkActive="active">Portefeuilles</a>
+    <a routerLink="/admin/create" routerLinkActive="active">Créer</a>
+    <a routerLink="/admin/search" routerLinkActive="active">Recherche</a>
+    <a routerLink="/admin/operations" routerLinkActive="active">Opérations</a>
+  </div>
+
+  <div class="navbar-right">
+    <span class="balance" *ngIf="role === 'client'">
+       {{ balanceStore.balance() | xof }}
+    </span>
+    <button class="btn-logout" (click)="logout()">Déconnexion</button>
+  </div>
+</nav>
