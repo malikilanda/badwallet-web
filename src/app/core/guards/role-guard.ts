@@ -7,12 +7,12 @@ export const roleGuard: CanActivateFn = (route, state) => {
   const currentRole = localStorage.getItem('role');
 
   if (!currentRole) {
-    router.navigate(['/']);
+    router.navigate(['/login']);
     return false;
   }
 
   if (requiredRole && currentRole !== requiredRole) {
-    router.navigate(['/']);
+    router.navigate(['/login']);
     return false;
   }
 
