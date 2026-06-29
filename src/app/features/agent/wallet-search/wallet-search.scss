@@ -1,0 +1,49 @@
+.wallet-search-container {
+  max-width: 700px;
+  margin: 32px auto;
+  padding: 0 24px;
+
+  .card {
+    h2 {
+      font-size: 1.5rem;
+      color: #0f3460;
+      margin-bottom: 24px;
+    }
+
+    .search-bar {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+
+      input {
+        flex: 1;
+        padding: 10px 14px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 1rem;
+        &:focus { outline: none; border-color: #0f3460; }
+      }
+
+      button { padding: 10px 24px; }
+    }
+
+    .wallet-details {
+      margin-top: 20px;
+      h3 { color: #0f3460; margin-bottom: 20px; }
+
+      .details-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+
+        .detail-item {
+          display: flex;
+          flex-direction: column;
+          .label { font-size: 0.85rem; color: #888; margin-bottom: 4px; }
+          .value { font-weight: 600; color: #333; }
+          .balance { color: #0f3460; font-size: 1.2rem; }
+        }
+      }
+    }
+  }
+}
