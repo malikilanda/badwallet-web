@@ -1,36 +1,42 @@
-# Rapport Technique — BadWallet Web Dashboard
+# BadWallet Web Dashboard
 
-## Architecture Choisie
+Application Angular 21 — Single Page Application (SPA) pour la gestion de portefeuilles électroniques.
 
-Application Angular 21 en **Standalone Components** organisée en trois couches :
+## Technologies
 
-- **Core** : Services centralisés (`WalletApiService`, `BillingApiService`, `BalanceStore`), Guards (`roleGuard`) et Interceptors (`errorInterceptor`)
-- **Features** : Composants métier isolés par fonctionnalité (`agent/`, `client/`, `login/`)
-- **Shared** : Composants réutilisables (`Navbar`) et Pipes personnalisés (`XofPipe`)
+- Angular 21 (Standalone Components)
+- RxJS + Signals
+- Reactive Forms
+- HttpClient
 
-## Choix Techniques
+## Prérequis
 
-| Technologie | Justification |
-|-------------|--------------|
-| Angular 21 Standalone | Pas de NgModule, plus léger et modulaire |
-| Signals | Mise à jour du solde en temps réel sans rechargement |
-| Reactive Forms | Validation complexe (format téléphone, montant minimum) |
-| HttpClient + Interceptor | Gestion globale des erreurs HTTP |
-| RoleGuard | Protection des routes par rôle (client/agent) |
-| XofPipe | Formatage devise XOF adapté au marché sénégalais |
+- Node.js 18+
+- Angular CLI 21+
+- badwallet-api (port 8080)
+- payment-service (port 8081)
 
-## State Management
+## Installation
 
-Le solde est géré via un `Signal` dans `BalanceStore`. Après chaque opération (transfert, paiement), `balanceStore.refresh()` est appelé pour mettre à jour automatiquement le solde dans la navbar sans rechargement de page.
+```bash
+npm install
+ng serve
+```
 
-## Difficultés Rencontrées
+L'application sera disponible sur `http://localhost:4200`
 
-- **Zone.js** : Angular 21 est en mode zoneless par défaut, nécessitant un import manuel de `zone.js`
-- **CORS** : Configuration nécessaire côté Spring Boot pour autoriser les requêtes depuis `localhost:4200`
-- **Nommage Angular 21** : Les classes de composants ne portent plus le suffixe `Component`, nécessitant une adaptation du routing
+## Fonctionnalités
 
-## Fonctionnalités Implémentées
+### Espace Client
+- Dashboard avec solde en temps réel
+- Transfert d'argent avec validation
+- Consultation et paiement des factures
+- Historique des transactions
 
-✅ Espace Agent : listing paginé, création, recherche, dépôt/retrait  
-✅ Espace Client : dashboard temps réel, transfert, factures, historique  
-✅ Pipe XOF, Guards, Interceptors, Reactive Forms avec validation
+### Espace Agent
+- Listing paginé des portefeuilles
+- Création de portefeuille
+- Recherche par numéro de téléphone
+- Dépôt et retrait
+
+## Architecture
