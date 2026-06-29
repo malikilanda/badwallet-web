@@ -2,7 +2,7 @@
 
 <div class="bills-container">
   <div class="card">
-    <h2>🧾 Factures impayées</h2>
+    <h2>Factures impayées</h2>
     <p class="balance-info">Solde : <strong>{{ balanceStore.balance() | xof }}</strong></p>
 
     <div class="alert-success" *ngIf="success">{{ success }}</div>
@@ -20,7 +20,7 @@
 
     <div *ngIf="!loading">
       <div class="empty" *ngIf="factures.length === 0">
-        ✅ Aucune facture impayée
+         Aucune facture impayée
       </div>
 
       <table *ngIf="factures.length > 0">
