@@ -1,0 +1,49 @@
+.history-container {
+  max-width: 1000px;
+  margin: 32px auto;
+  padding: 0 24px;
+
+  .card {
+    h2 {
+      font-size: 1.5rem;
+      color: #0f3460;
+      margin-bottom: 24px;
+    }
+
+    .filters {
+      margin-bottom: 20px;
+      select {
+        padding: 10px 14px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 1rem;
+        cursor: pointer;
+        &:focus { outline: none; border-color: #0f3460; }
+      }
+    }
+
+    .loading {
+      text-align: center;
+      color: #888;
+      padding: 40px;
+    }
+
+    .empty {
+      text-align: center;
+      color: #888;
+      padding: 40px;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+
+      &.badge-success { background: #d1fae5; color: #1b4332; }
+      &.badge-danger { background: #fee2e2; color: #c1121f; }
+      &.badge-warning { background: #fef3c7; color: #92400e; }
+      &.badge-info { background: #dbeafe; color: #1e40af; }
+    }
+  }
+}

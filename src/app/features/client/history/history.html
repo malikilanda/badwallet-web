@@ -1,1 +1,48 @@
-<p>history works!</p>
+<app-navbar />
+
+<div class="history-container">
+  <div class="card">
+    <h2>📋 Historique des transactions</h2>
+
+    <div class="alert-error" *ngIf="error">{{ error }}</div>
+
+    <div class="filters">
+      <select [(ngModel)]="filtreType" (change)="filterTransactions()">
+        <option value="">Tous les types</option>
+        <option value="DEPOSIT">Dépôts</option>
+        <option value="WITHDRAW">Retraits</option>
+        <option value="TRANSFER">Transferts</option>
+        <option value="PAYMENT">Paiements</option>
+      </select>
+    </div>
+
+    <div class="loading" *ngIf="loading">Chargement...</div>
+
+    <div *ngIf="!loading">
+      <div class="empty" *ngIf="filteredTransactions.length === 0">
+        Aucune transaction trouvée
+      </div>
+
+      <table *ngIf="filteredTransactions.length > 0">
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Montant</th>
+            <th>Frais</th>
+            <th>Description</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let t of filteredTransactions">
+            <td><span [class]="'badge ' + getTypeClass(t.type)">{{ getTypeLabel(t.type) }}</span></td>
+            <td>{{ t.amount | xof }}</td>
+            <td>{{ t.fees | xof }}</td>
+            <td>{{ t.description }}</td>
+            <td>{{ t.createdAt | date:'dd/MM/yyyy HH:mm' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
