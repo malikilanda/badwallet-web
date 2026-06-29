@@ -1,1 +1,67 @@
-<p>deposit-withdraw works!</p>
+<app-navbar />
+
+<div class="deposit-withdraw-container">
+  <div class="card">
+    <h2>💳 Dépôt & Retrait</h2>
+
+    <div class="tabs">
+      <button [class.active]="activeTab === 'deposit'" (click)="activeTab = 'deposit'">
+        ⬆️ Dépôt
+      </button>
+      <button [class.active]="activeTab === 'withdraw'" (click)="activeTab = 'withdraw'">
+        ⬇️ Retrait
+      </button>
+    </div>
+
+    <div class="alert-success" *ngIf="success">{{ success }}</div>
+    <div class="alert-error" *ngIf="error">{{ error }}</div>
+
+    <!-- Dépôt -->
+    <form *ngIf="activeTab === 'deposit'" [formGroup]="depositForm" (ngSubmit)="deposit()">
+      <div class="form-group">
+        <label>ID du portefeuille</label>
+        <input type="number" formControlName="walletId" placeholder="1" />
+      </div>
+
+      <div class="form-group">
+        <label>Montant (XOF)</label>
+        <input type="number" formControlName="amount" placeholder="50000" />
+      </div>
+
+      <div class="form-group">
+        <label>Méthode de paiement</label>
+        <select formControlName="paymentMethod">
+          <option value="CREDIT_CARD">Carte de crédit</option>
+          <option value="WALLET_TARGET">Wallet</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn-success" [disabled]="depositForm.invalid || loading">
+        {{ loading ? 'Traitement...' : 'Effectuer le dépôt' }}
+      </button>
+    </form>
+
+    <!-- Retrait -->
+    <form *ngIf="activeTab === 'withdraw'" [formGroup]="withdrawForm" (ngSubmit)="withdraw()">
+      <div class="form-group">
+        <label>Numéro de téléphone</label>
+        <input type="text" formControlName="phoneNumber" placeholder="+221770000001"
+          [class.error]="withdrawForm.get('phoneNumber')?.invalid && withdrawForm.get('phoneNumber')?.touched" />
+        <span class="error-msg"
+          *ngIf="withdrawForm.get('phoneNumber')?.invalid && withdrawForm.get('phoneNumber')?.touched">
+          Format invalide (+221XXXXXXXXX)
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label>Montant (XOF)</label>
+        <input type="number" formControlName="amount" placeholder="10000" />
+        <small class="hint">Frais : 1% du montant (max 5 000 XOF)</small>
+      </div>
+
+      <button type="submit" class="btn-danger" [disabled]="withdrawForm.invalid || loading">
+        {{ loading ? 'Traitement...' : 'Effectuer le retrait' }}
+      </button>
+    </form>
+  </div>
+</div>
