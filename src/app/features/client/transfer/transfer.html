@@ -1,1 +1,45 @@
-<p>transfer works!</p>
+<app-navbar />
+
+<div class="transfer-container">
+  <div class="card">
+    <h2>↗️ Transfert d'argent</h2>
+    <p class="balance-info">Solde disponible : <strong>{{ balanceStore.balance() | xof }}</strong></p>
+
+    <div class="alert-success" *ngIf="success">{{ success }}</div>
+    <div class="alert-error" *ngIf="error">{{ error }}</div>
+
+    <form [formGroup]="transferForm" (ngSubmit)="submit()">
+      <div class="form-group">
+        <label>Numéro destinataire</label>
+        <input
+          type="text"
+          formControlName="receiverPhone"
+          placeholder="+221770000002"
+          [class.error]="transferForm.get('receiverPhone')?.invalid && transferForm.get('receiverPhone')?.touched"
+        />
+        <span class="error-msg"
+          *ngIf="transferForm.get('receiverPhone')?.invalid && transferForm.get('receiverPhone')?.touched">
+          Numéro invalide (format: +221XXXXXXXXX)
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label>Montant (XOF)</label>
+        <input
+          type="number"
+          formControlName="amount"
+          placeholder="5000"
+          [class.error]="transferForm.get('amount')?.invalid && transferForm.get('amount')?.touched"
+        />
+        <span class="error-msg"
+          *ngIf="transferForm.get('amount')?.invalid && transferForm.get('amount')?.touched">
+          Montant invalide (minimum 1 XOF)
+        </span>
+      </div>
+
+      <button type="submit" class="btn-primary" [disabled]="transferForm.invalid || loading">
+        {{ loading ? 'Envoi en cours...' : 'Envoyer' }}
+      </button>
+    </form>
+  </div>
+</div>

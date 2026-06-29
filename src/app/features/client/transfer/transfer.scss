@@ -1,0 +1,37 @@
+.transfer-container {
+  max-width: 600px;
+  margin: 32px auto;
+  padding: 0 24px;
+
+  .card {
+    h2 {
+      font-size: 1.5rem;
+      color: #0f3460;
+      margin-bottom: 8px;
+    }
+
+    .balance-info {
+      color: #888;
+      margin-bottom: 24px;
+      strong { color: #0f3460; }
+    }
+
+    form {
+      margin-top: 24px;
+
+      button {
+        width: 100%;
+        padding: 12px;
+        font-size: 1rem;
+        margin-top: 8px;
+      }
+    }
+
+    .error-msg {
+      color: #e63946;
+      font-size: 0.85rem;
+      margin-top: 4px;
+      display: block;
+    }
+  }
+}
