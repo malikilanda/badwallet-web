@@ -1,1 +1,44 @@
-<p>wallet-list works!</p>
+<app-navbar />
+
+<div class="wallet-list-container">
+  <div class="card">
+    <div class="header">
+      <h2>💼 Liste des portefeuilles</h2>
+      <a routerLink="/admin/create" class="btn-primary">+ Nouveau portefeuille</a>
+    </div>
+
+    <p class="total">Total : {{ totalElements }} portefeuilles</p>
+
+    <div class="alert-error" *ngIf="error">{{ error }}</div>
+    <div class="loading" *ngIf="loading">Chargement...</div>
+
+    <table *ngIf="!loading && wallets.length > 0">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Téléphone</th>
+          <th>Email</th>
+          <th>Solde</th>
+          <th>Code</th>
+          <th>Devise</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let w of wallets">
+          <td>{{ w.id }}</td>
+          <td>{{ w.phoneNumber }}</td>
+          <td>{{ w.email }}</td>
+          <td><strong>{{ w.balance | xof }}</strong></td>
+          <td>{{ w.code }}</td>
+          <td>{{ w.currency }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="pagination" *ngIf="totalPages > 1">
+      <button (click)="prevPage()" [disabled]="currentPage === 0">← Précédent</button>
+      <span>Page {{ currentPage + 1 }} / {{ totalPages }}</span>
+      <button (click)="nextPage()" [disabled]="currentPage === totalPages - 1">Suivant →</button>
+    </div>
+  </div>
+</div>
